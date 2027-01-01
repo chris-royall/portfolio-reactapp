@@ -31,7 +31,7 @@ const Projects: React.FC = () => {
 
   const renderProject = (project: Project) => (
     <div key={project.id} className="inner-container">
-      <h2>{project.title}</h2>
+      <h3>{project.title}</h3>
       <div className="tech-stack">
         {project.services.split(',').map((service, index) => (
           <span key={index} className={`tech-tag ${getTechTagClass(service.trim())}`}>

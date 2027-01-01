@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
 import { usePopupControl } from './services/popup-control.service';
-import { useSlideOutControl } from './services/slide-out.service';
 import { LoggingService } from './services/logging.service';
-import AppNavbar from './components/AppNavbar/AppNavbar';
+import AppHero from './components/AppHero/AppHero';
 import AppPopup from './components/AppPopup/AppPopup';
-import AppSlideOutPanel from './components/AppSlideOutPanel/AppSlideOutPanel';
 import AppPrimaryBadges from './components/AppPrimaryBadges/AppPrimaryBadges';
 import AppProjects from './components/AppProjects/AppProjects';
-import AppSecondaryBadges from './components/AppSecondaryBadges/AppSecondaryBadges';
 import AppFooter from './components/AppFooter/AppFooter';
 
 const App = () => {
@@ -17,24 +14,25 @@ const App = () => {
     closePopupHandler,
   } = usePopupControl();
 
-  const { showSlideOut, toggleSlideOutHandler, closeSlideOutHandler } = useSlideOutControl();
-
   useEffect(() => {
     LoggingService('Page Loaded');
   }, []);
 
   return (
     <>
-      <AppNavbar
-        togglePopup={showPopupHandler}
-        toggleSlideOut={toggleSlideOutHandler}
-      />
       {showPopup && <AppPopup closePopup={closePopupHandler} />}
-      {showSlideOut && <AppSlideOutPanel closeSlideOut={closeSlideOutHandler} />}
-      <AppPrimaryBadges />
-      <AppProjects />
-      <AppSecondaryBadges />
-      <AppFooter />
+      <main>
+        <AppHero openContact={showPopupHandler} />
+        <section className="section section-green" aria-labelledby="certifications">
+          <h2 id="certifications">Certifications</h2>
+          <AppPrimaryBadges />
+        </section>
+        <section className="section" aria-labelledby="projects">
+          <h2 id="projects">Projects</h2>
+          <AppProjects />
+        </section>
+      </main>
+      <AppFooter openContact={showPopupHandler} />
     </>
   );
 };

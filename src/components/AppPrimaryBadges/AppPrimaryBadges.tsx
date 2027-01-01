@@ -29,20 +29,44 @@ const PrimaryBadgesComponent: React.FC = () => {
   };
   
   return (
-    <div className="primary_badges-container">
-      {badges.map((badge, index) => (
+    <>
+      <div className="primary_badges-container">
+        {badges.map((badge, index) => (
+          <a
+            key={index}
+            href={badge.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="primary_badges"
+            onClick={() => handleLinkClick(badge.label)}
+          >
+            <img src={badge.src} alt={badge.alt} />
+          </a>
+        ))}
+      </div>
+      <div className="certification-links">
         <a
-          key={index}
-          href={badge.url}
+          href="https://www.credly.com/users/chris-royall"
           target="_blank"
           rel="noopener noreferrer"
-          className="primary_badges"
-          onClick={() => handleLinkClick(badge.label)}
+          className="certification-btn"
+          onClick={() => handleLinkClick('Certifications: Credly')}
         >
-          <img src={badge.src} alt={badge.alt} />
+          <i className="fa-solid fa-award" aria-hidden="true"></i>
+          View more on Credly
         </a>
-      ))}
-    </div>
+        <a
+          href="https://skillsprofile.skillbuilder.aws/user/chrisroyall"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="certification-btn"
+          onClick={() => handleLinkClick('Certifications: AWS Skill Builder')}
+        >
+          <i className="fa-brands fa-aws" aria-hidden="true"></i>
+          AWS Skill Builder
+        </a>
+      </div>
+    </>
   );
 };
 

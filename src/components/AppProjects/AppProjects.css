@@ -1,106 +1,95 @@
 .container {
-    max-width: 100%;
-    padding: 10px;
-    border-radius: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 22px;
+  max-width: 1360px;
+  margin: 0 auto;
 }
 
 .inner-container {
-    padding: 10px;
-    margin: 10px;
-    border: 1px solid #ccc;
-    background-color: white;
-    border-radius: 30px;
-    flex-basis: calc(25% - 30px);
-    box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 22px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--brand-yellow);
+  border-radius: 18px;
+  color: var(--text);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inner-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.inner-container h3 {
+  margin: 0;
+  font-size: 21px;
+  color: var(--brand-yellow);
 }
 
 .inner-container p {
-    margin: 10px;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .tech-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin: 10px 0;
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
 }
 
 .tech-tag {
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: white;
-    text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--brand-green-hero);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
-.tech-tag.react { background-color: #61dafb; color: #000; }
-.tech-tag.terraform { background-color: #623ce4; }
-.tech-tag.aws { background-color: #ff9900; }
-.tech-tag.python { background-color: #3776ab; }
-.tech-tag.javascript { background-color: #f7df1e; color: #000; }
-.tech-tag.typescript { background-color: #007acc; }
-.tech-tag.graphql { background-color: #e10098; }
-
+/* Pushed to the bottom so buttons line up across a row of cards */
 .button-container {
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 .button-container button {
-    padding: 10px 20px;
-    background-color: #004e89;
-    color: #fff;
-    border: 3px solid #fff;
-    border-radius: 30px;
-    cursor: pointer;
-    flex-grow: 1;
-    margin: 7px;
-    margin-bottom: 5px;
-    width: 170px;
-    font-size: 14px;
+  width: 100%;
+  padding: 11px;
+  background-color: var(--brand-yellow);
+  color: var(--black);
+  border: 2px solid var(--brand-yellow);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .button-container button:hover {
-    background-color: #fff;
-    color: #004e89;
-    border: 3px solid #004e89;
-}
-
-/* Support for smaller screens */
-@media screen and (max-width: 550px) {
-    .container {
-        max-width: 100%;
-        padding: 10px;
-    }
-    .inner-container {
-        flex-basis: 100%;
-    }
-}
-
-h1, h2 {
-    color: #004e89;
-    text-align: center;
-    margin: 10px;
+  background-color: transparent;
+  color: var(--brand-yellow);
 }
 
 .loader {
-    border: 20px solid #f3f3f3;
-    border-top: 20px solid #004e89;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
-    margin: 50px auto;
+  border: 8px solid var(--border);
+  border-top-color: var(--brand-yellow);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  animation: spin 1s linear infinite;
+  margin: 50px auto;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
