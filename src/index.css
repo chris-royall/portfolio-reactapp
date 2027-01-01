@@ -1,29 +1,90 @@
-/* Background Image and Text Styling */
+/* Brand Colours */
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-image: url(/assets/images/background.jpg);
-  background-size: cover;
-  background-attachment: fixed;
+:root {
+  --brand-yellow: #FFF200;
+  --brand-green-bright: #19D67A;
+  --brand-green-hero: #007A3A;
+  --brand-green-deep: #005C2C;
+  --black: #020705;
+  --bg: #12261B;
+  --surface: #1D3A2A;
+  --border: #35593F;
+  --border-strong: #7FA58C;
+  --text: #FFFFFF;
+  --text-muted: #D3DFD7;
+  --error: #FF9A9A;
+  color-scheme: dark;
 }
 
+/* Page Background and Text Styling */
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 32px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+/* Page Sections */
+
+.section {
+  padding: 48px 24px 56px;
+}
+
+.section > h2 {
+  margin: 0 0 28px;
+  font-size: 32px;
+  text-align: center;
+  color: var(--brand-yellow);
+}
+
+.section > h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 5px;
+  margin: 12px auto 0;
+  border-radius: 5px;
+  background-color: currentColor;
+}
+
+/* A step between the bright hero and the dark Projects section */
+.section-green {
+  background-color: var(--brand-green-deep);
+}
+
+/* Keyboard Focus */
+
+:focus-visible {
+  outline: 3px solid var(--brand-yellow);
+  outline-offset: 3px;
+}
+
+/* Text for screen readers only */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Scrollbar */
 
-body {
+html {
   scrollbar-width: thin;
+  scrollbar-color: var(--brand-yellow) var(--black);
 }
 
-body::-webkit-scrollbar {
-  width: 10px;
-}
-
-body::-webkit-scrollbar-thumb {
-  background-color: #004e89;
-  border-radius: 5px;
-}
-
-body::-webkit-scrollbar-thumb:hover {
-  background-color: #003258;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

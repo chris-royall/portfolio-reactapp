@@ -10,22 +10,31 @@
     justify-content: center;
     align-items: center;
     overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
   }
   
   /* Popup Content */
   .popup-content {
     position: relative;
-    background-color: #fff;
+    box-sizing: border-box;
+    background-color: var(--surface);
+    color: var(--text);
     padding: 20px;
-    border: 2px solid black;
+    border: 2px solid var(--brand-yellow);
     border-radius: 30px;
     width: 90%;
-    max-width: 400px;
+    max-width: 444px;
     max-height: 90%;
     overflow-y: auto;
   }
-  h2 {
-    color: #004e89;
+  .popup-content h2 {
+    margin: 10px;
+    text-align: center;
+    color: var(--brand-yellow);
+  }
+  
+  .popup-content .success-message h3 {
+    color: var(--brand-green-bright);
   }
   
   /* Close Button */
@@ -37,7 +46,7 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
-    color: red;
+    color: var(--brand-yellow);
   }
   
   .close-button:hover {
@@ -60,22 +69,34 @@
   input[type="text"],
   input[type="email"],
   textarea {
-    width: 90%;
+    box-sizing: border-box;
+    width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg);
+    color: var(--text);
     border-radius: 10px;
     font-size: 16px;
     font-family: Arial, Helvetica, sans-serif;
   }
   textarea {
-    height: 200px;
+    height: 222px;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: var(--brand-yellow);
+    outline: 1px solid var(--brand-yellow);
   }
   
   /* Submit Button */
   button[type="submit"] {
-      background-color: #004e89;
-      color: #fff;
+      background-color: var(--brand-yellow);
+      color: var(--black);
+      border: 2px solid var(--brand-yellow);
+      font-weight: 600;
       padding: 10px 20px;
       text-decoration: none;
       font-size: 16px;
@@ -83,8 +104,8 @@
   }
   
   button[type="submit"]:hover {
-    background-color: #fff;
-    color: #004e89;
+    background-color: transparent;
+    color: var(--brand-yellow);
     cursor: pointer;
   }
   
@@ -97,7 +118,7 @@
     }
   
     .popup-content {
-      width: 95%;
+      width: 92%;
       max-width: none;
       height: auto;
     }
@@ -107,14 +128,21 @@
     }
   }
   
+  /* Shorter message box so Submit stays visible on short screens */
+  @media (max-height: 640px) {
+    textarea {
+      height: 140px;
+    }
+  }
+
   /* Error message styling when validation has not been met */
   .error-message {
-    color: red;
+    color: var(--error);
     font-size: 15px;
     margin: 10px;
   }
   
   /* Mandatory styling for asterix */
   .colored {
-    color: red;
+    color: var(--error);
   }

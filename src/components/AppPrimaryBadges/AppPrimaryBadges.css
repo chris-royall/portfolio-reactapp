@@ -9,8 +9,9 @@
   .primary_badges {
     max-width: 150px;
     height: auto;
-    transition: transform 0.3s ease;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid transparent;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     border-radius: 30px;
     margin: 10px;
     padding: 5px;
@@ -28,6 +29,7 @@
   
   .primary_badges:hover {
     transform: scale(1.1);
+    border-color: var(--brand-yellow);
   }
   
   .primary_badges-container::after {
@@ -35,3 +37,38 @@
     display: table;
     clear: both;
   }
+
+  /* Two badges per row on phones */
+  @media (max-width: 480px) {
+    .primary_badges {
+      max-width: 115px;
+    }
+  }
+
+/* Credly and AWS Skill Builder links */
+.certification-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.certification-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 2px solid var(--brand-yellow);
+  border-radius: 30px;
+  background-color: var(--brand-yellow);
+  color: var(--black);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.certification-btn:hover {
+  background-color: var(--black);
+  color: var(--brand-yellow);
+}
